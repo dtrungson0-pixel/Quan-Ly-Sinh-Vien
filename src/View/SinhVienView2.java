@@ -95,6 +95,7 @@ public class SinhVienView2 extends JFrame {
 		btnHuy.setEnabled(true);
 		btnGhi.setEnabled(true);
 	}
+
 	public void clearSinhVienInfo() {
 		txtID.setText("");
 		txtHoten.setText("");
@@ -116,12 +117,23 @@ public class SinhVienView2 extends JFrame {
 			sv.setName(txtHoten.getText().trim());
 			sv.setDiaChi(txtDiaChi.getText().trim());
 			sv.setTenLop(txtLop.getText().trim());
-			sv.setName(txtNamSinh.getText().trim());
+			sv.setNamSinh(txtNamSinh.getText().trim());
 			return sv;
 		} catch (Exception e) {
 			showMessage(e.getMessage());
 		}
 		return null;
+	}
+
+	public void updateTableData(SinhVienTableModel model) {
+		table.setModel(model);
+		table.getColumnModel().getColumn(0).setPreferredWidth(20);
+		table.getColumnModel().getColumn(1).setPreferredWidth(200);
+		table.getColumnModel().getColumn(2).setPreferredWidth(100);
+		table.getColumnModel().getColumn(3).setPreferredWidth(50);
+		table.getColumnModel().getColumn(4).setPreferredWidth(50);
+		
+
 	}
 
 	public void showMessage(String message) {

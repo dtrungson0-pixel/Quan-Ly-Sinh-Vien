@@ -45,15 +45,15 @@ public class SinhVienDAO implements DAO<SinhVien>{
 	@Override
 	public boolean update(SinhVien t) {
 		Connection conn = null;
-		String updateSQL = "UPDATE sinhvien SET id =?,hoTen=?,diaChi=?,tenLop=?,namSinh= WHERE id =?";
+		String updateSQL = "UPDATE sinhvien SET name=?,diaChi=?,tenLop=?,namSinh= ?WHERE id =?";
 		try {
 			conn = util.getConnection();
 			PreparedStatement pstm = conn.prepareStatement(updateSQL);
-			pstm.setInt(0,t.getId());
-			pstm.setString(1, t.getName());
-			pstm.setString(1, t.getDiaChi());
-			pstm.setString(1, t.getTenLop());
-			pstm.setString(1, t.getNamSinh());
+			pstm.setInt(1,t.getId());
+			pstm.setString(2, t.getName());
+			pstm.setString(3, t.getDiaChi());
+			pstm.setString(4, t.getTenLop());
+			pstm.setString(5, t.getNamSinh());
 			
 			int kq = pstm.executeUpdate();
 			return kq>0;
@@ -97,7 +97,7 @@ public class SinhVienDAO implements DAO<SinhVien>{
 		try {
 			conn = util.getConnection();
 			PreparedStatement pstm = conn.prepareStatement(insertSQL);
-			pstm.setInt(0,t.getId());	
+			pstm.setInt(1,t.getId());	
 			int kq = pstm.executeUpdate();
 			return kq>0;
 			

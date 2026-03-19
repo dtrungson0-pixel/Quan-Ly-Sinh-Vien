@@ -44,18 +44,19 @@ public class SinhVienController2 {
 	class DeleteStudentListener implements ActionListener {
 		@Override
 		public void actionPerformed(ActionEvent e) {
-			SinhVien sv = new SinhVien();
+			SinhVien sv = sinhVienView2.getSinhVienInfo();
 			if (sv != null) {
 				try {
 					DAO.delete(sv);
 					sinhVienView2.clearSinhVienInfo();
-					ArrayList<SinhVien> ds = new ArrayList<SinhVien>(DAO.getAll());
+					ArrayList<SinhVien> ds = DAO.getAll();
 					if (ds != null) {
 						sinhVienView2.showListSinhVien(new SinhVienTableModel(ds));
-						;
+						sinhVienView2.showMessage("Xoa thanh cong!");
 
 					} else {
-						sinhVienView2.showMessage("Du lieu sau khi xoa!");
+						sinhVienView2.updateTableData(new SinhVienTableModel(new ArrayList<>()));
+						sinhVienView2.showMessage("Khong con du lieu!");
 					}
 					sinhVienView2.showMessage("Khong co du lieu hien thi");
 
@@ -95,7 +96,7 @@ public class SinhVienController2 {
 	class InsertSinhVienListener implements ActionListener {
 		@Override
 		public void actionPerformed(ActionEvent e) {
-			SinhVien sv = new SinhVien();
+			SinhVien sv = sinhVienView2.getSinhVienInfo();
 			if (sv != null) {
 				try {
 					DAO.insert(sv);
